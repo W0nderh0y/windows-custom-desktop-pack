@@ -53,39 +53,9 @@ bars:
         "wifi",
         "microphone",
         "volume",
+        "battery",
         "power_menu"
         ]
-  status-bar-2:
-    screens: ['\\.\DISPLAY2'] 
-    class_name: "yasb-bar"
-    alignment:
-      position: "top"
-      center: false
-    animation:
-      enabled: true
-      duration: 1000
-    blur_effect:
-      enabled: false
-      acrylic: false
-      dark_mode: false
-      round_corners: false
-      round_corners_type: "normal"
-      border_color: "System"
-    window_flags:
-      always_on_top: false
-      windows_app_bar: true
-    dimensions:
-      width: "100%"
-      height: 28
-    padding:
-      top: 4
-      left: 6
-      bottom: 0
-      right: 6
-    widgets:
-      left: ["home","komorebi_workspaces","komorebi_active_layout","active_window"]
-      center: []
-      right: ["clock","microphone","volume","power_menu"]
 widgets:
   home:
     type: "yasb.home.HomeWidget"
@@ -303,7 +273,7 @@ widgets:
     type: "yasb.wallpapers.WallpapersWidget"
     options:
       label: "<span>\uf1a5</span>"
-      image_path: "C:\\Users\\rifqi\\Documents\\wall" # Example path to folder with images
+      image_path: "C:\\Users\\Admin\\Pictures\\wallpaper-dump-main\\wallpaper-dump-main" # Example path to folder with images
       change_automatically: false # Automatically change wallpaper
       update_interval: 60 # If change_automatically is true, update interval in seconds
       gallery:
@@ -328,3 +298,12 @@ widgets:
       callbacks:
         on_left: "exec cmd.exe /c start /min pwsh yasbc.ps1"
         on_right: "exec cmd.exe /c start /min pwsh yasbc+terminal.ps1"
+  battery:
+    type: "yasb.battery.BatteryWidget"
+    options:
+      label: "<span>{icon}</span> {percent}%"
+      label_alt: "<span>{icon}</span> {time_remaining}"
+      update_interval: 30
+      status_thresholds:
+        low: 20
+        critical: 10

@@ -221,7 +221,8 @@ QToolTip {
     color: var(--surface2);
     font-weight: 600;
 }
-.microphone-widget {
+.microphone-widget,
+.volume-widget {
     padding: 0 0px 0 6px;
     background: #282936;
 }
@@ -242,7 +243,7 @@ QToolTip {
     margin: 1 10 0 1;
 }
 .weather-widget,
-.volume-widget {
+.battery-widget {
     padding: 0 6px;
     background: var(--base);
 }
@@ -403,4 +404,17 @@ QToolTip {
 .pywal-widget .widget-container {
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
+}
+.battery-widget .icon {
+    color: var(--green);
+    margin: 1 2 0 10;
+}
+.battery-widget .label {
+    margin: 1 10 0 1;
+}
+
+/* Turns the icon red when battery is at 20% or lower */
+.battery-widget.status-low .icon,
+.battery-widget.status-critical .icon {
+    color: var(--red);
 }
